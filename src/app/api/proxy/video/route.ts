@@ -40,16 +40,21 @@ export async function GET(request: NextRequest) {
     
     // 处理Range请求（支持视频拖拽）
     const range = request.headers.get('range')
-    if (range) {
-      const parts = range.replace(/bytes=/, '').split('-')
-      const start = parseInt(parts[0], 10)
-      const end = parts[1] ? parseInt(parts[1], 10) : videoBuffer.byteLength - 1
-      const chunkSize = (end - start) + 1
-      
-      headers.set('Content-Range', `bytes ${start}-${end}/${videoBuffer.byteLength}`)
-      headers.set('Content-Length', chunkSize.toString())
-      
+    // Ignore unsupported units, malformed headers and multi-range requests.
+    const match = range?.trim().match(/^bytes=(\d*)-(\d*)$/i)
+    if (match && (match[1] || match[2])) {
+      const size = videoBuffer.byteLength
+      const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]))
+      const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1
+      if (start >= size || start > end) {
+        headers.set('Content-Range', `bytes */${size}`)
+        headers.set('Content-Length', '0')
+        return new NextResponse(null, { status: 416, headers })
+      }
+
       const chunk = videoBuffer.slice(start, end + 1)
+      headers.set('Content-Range', `bytes ${start}-${end}/${size}`)
+      headers.set('Content-Length', String(chunk.byteLength))
       return new NextResponse(chunk, { status: 206, headers })
     }
 
