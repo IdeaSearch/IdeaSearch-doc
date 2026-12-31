@@ -163,6 +163,7 @@ All configurations for an `IdeaSearchFitter` instance are set in its `__init__` 
   - Defines a "good" metric value that will be mapped to an `IdeaSearch` score of `80.0`.
 - **`metric_mapping`**: `Literal["linear", "logarithm"]` (Default: `"linear"`)
   - The mapping function from metric value to score. Logarithmic mapping is more suitable when metric values can span several orders of magnitude.
+  - Use finite anchors with `0 <= good_metric_value < baseline_metric_value`. Logarithmic scoring requires positive anchors and awards 100 for zero error. If both anchors are automatic and the baseline is exact, zero error scores 100 and positive errors score 0. Formulas without free parameters are evaluated directly.
 
 ### 6\. Miscellaneous
 
