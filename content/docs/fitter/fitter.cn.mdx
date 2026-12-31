@@ -163,6 +163,7 @@ pip install IdeaSearch-fit
   - 定义一个“良好”度量值，该值将被映射为 `IdeaSearch` 的分数 `80.0`。
 - **`metric_mapping`**: `Literal["linear", "logarithm"]` (默认: `"linear"`)
   - 度量值到分数的映射方式。对数 (`logarithm`) 映射更适用于度量值数量级变化剧烈的情况。
+  - 两个参考值须为有限数，满足 `0 <= good_metric_value < baseline_metric_value`。对数评分要求参考值均为正数，零误差得 100 分。若两者均自动推断且基准误差为零，精确解得 100 分，其余得 0 分。无自由参数的公式直接求值。
 
 ### 6\. 杂项
 

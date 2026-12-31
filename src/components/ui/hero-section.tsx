@@ -1,7 +1,7 @@
 "use client";
 
 import { MeshGradient } from "@paper-design/shaders-react";
-import Link from "next/link";
+import { Publications } from "./publications";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -61,14 +61,14 @@ export function HeroSection({
       highlightText: "IdeaSearch",
       description: "A multi-island parallel search system based on large language models, using evolutionary algorithms and intelligent evaluation mechanisms to help scientific research and education discover breakthrough innovations",
       buttonText: "Start Exploring",
-      readMoreText: "Read Articles"
+      readMoreText: "Publications"
     },
     cn: {
       title: "优化创新 突破边界",
       highlightText: "IdeaSearch",
       description: "基于大语言模型的多岛并行搜索系统，通过进化算法和智能评估机制，帮助科研和教育领域实现创新",
       buttonText: "开始探索",
-      readMoreText: "阅读文章"
+      readMoreText: "已发表论文"
     }
   };
 
@@ -145,7 +145,7 @@ export function HeroSection({
         )}
       </div>
 
-      <div className={`relative z-10 ${maxWidth} mx-auto px-6 w-full`}>
+      <div className={`relative z-10 ${maxWidth} mx-auto px-6 py-24 w-full`}>
         <div className="text-center">
           <h1
             className={`font-bold text-foreground text-balance text-3xl sm:text-4xl md:text-5xl xl:text-6xl leading-tight sm:leading-tight md:leading-tight lg:leading-tight xl:leading-[1.1] mb-6 ${titleClassName}`}
@@ -169,16 +169,15 @@ export function HeroSection({
             >
               {displayButtonText}
             </button>
-            <Link
-              href="https://arxiv.org/abs/2510.08317"
+            <a
+              href="#publications"
               className="px-6 py-2 sm:px-10 sm:py-3 rounded-full border-2 border-foreground/20 dark:border-white/30 text-foreground dark:text-white hover:border-foreground/40 dark:hover:border-white/50 font-semibold text-base md:text-lg transition-all duration-300 backdrop-blur-sm"
-              target="_blank"
-              rel="noopener noreferrer"
             >
               {displayReadMoreText}
-            </Link>
+            </a>
           </div>
         </div>
+        <Publications lang={lang} />
       </div>
     </section>
   );
